@@ -1,0 +1,21 @@
+{
+    "name": "se7enxweb/sevenx_slash",
+    "description": "slash, the free social news engine behind slashnews.earth: the engine extension of the slash distribution for Exponential 6.0.15 (the project portal design today; sections, quotes and siteaccess tools as they are extracted), built on the diggClone engine.",
+    "type": "exponential-extension",
+    "license": "GPL-2.0-or-later",
+    "homepage": "https://project.slashnews.earth/",
+    "keywords": ["slash", "slashnews", "social news", "news aggregator", "voting", "diggclone", "exponential"],
+    "authors": [{ "name": "7x", "email": "info@se7enx.com", "homepage": "https://se7enx.com", "role": "Copyright holder and maintainer" }],
+    "support": { "issues": "https://github.com/se7enxweb/sevenx_slash/issues", "source": "https://github.com/se7enxweb/sevenx_slash" },
+    "require": {
+        "php": ">=8.0",
+        "se7enxweb/exponential-legacy-installer": "^2.2.6",
+        "se7enxweb/sevenx_digg": "^1.1.9",
+        "se7enxweb/sevenx_diggclone": "^1.1.33"
+    },
+    "extra": {
+        "exponential": { "status": "community" },
+        "exponential-extension-name": "sevenx_slash",
+        "ezpublish-legacy-extension-name": "sevenx_slash"
+    }
+}
