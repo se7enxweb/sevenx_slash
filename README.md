@@ -25,6 +25,25 @@ Two template operators let a design keep its pages in cache-blocks shared by eve
 The slashnews design (se7enxweb/sevenx_themes_slash) uses both. Tests without a database:
 `php extension/sevenx_slash/tests/run.php`.
 
+## Release versions, live
+
+`fetch( 'slash', 'releases', hash() )` returns the latest release of slash and of each of its packages (the list in
+`settings/expslash.ini`, `[ReleaseSettings] Packages[]`), keyed by package name; `fetch( 'slash', 'release',
+hash( 'package', 'se7enxweb/sevenx_digg' ) )` returns one, or false. Each entry holds `version`, `tag`, `date`
+(and `date_iso`), `release_url`, `packagist_url`, `repository_url`, `require` (a pinned `composer require` line),
+`create_project` and `create_project_pinned` for the project, and `notes_summary` and `notes_items` from the GitHub
+release notes.
+
+The version is the newest stable version on Packagist (`https://repo.packagist.org/p2/<vendor>/<name>.json`),
+compared position by position, so 0.0.1.10 follows 0.0.1.9; the date and notes come from the GitHub release of that
+tag, and the latest GitHub release stands in when Packagist does not answer. Answers are kept in
+`var/<site>/cache/expslash/releases/` for an hour; one request at a time renews them, in parallel and with short
+timeouts, while every other request shows the last good answer, which also stays when both services are down.
+
+The templates `design:slash/releases.tpl` (latest release, install commands, "what's new", one card per package),
+`design:slash/release_callout.tpl` and `design:slash/release_packages.tpl` (a table) show them. Tests without a
+database or network: `php extension/sevenx_slash/tests/releases.php`.
+
 ## Install
 
 Most sites get it with the distribution [se7enxweb/slash](https://github.com/se7enxweb/slash). On its own:
