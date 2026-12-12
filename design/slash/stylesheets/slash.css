@@ -52,6 +52,8 @@ html[data-digg-theme="dark"] .sl-theme-icon--moon{display:block}
 .sl-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:2rem;padding-top:2rem;padding-bottom:3rem}
 @media (min-width:960px){.sl-layout{grid-template-columns:minmax(0,1fr) 17rem}}
 .sl-main{min-width:0}
+/* long settings, paths and class names in page text break instead of widening the page on phones */
+.sl-body p,.sl-body li,.sl-body td,.sl-body code{overflow-wrap:anywhere}
 .sl-page h1{font-size:2.1rem;line-height:1.2;margin:0 0 .75rem;overflow-wrap:anywhere}
 .sl-lead{font-size:1.15rem;color:var(--sl-muted)}
 .sl-body h2,.sl-body h3{margin-top:2rem}

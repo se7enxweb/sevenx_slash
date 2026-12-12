@@ -31,8 +31,9 @@
                         hash( 'name', 'powercontent', 'role', cond( $in_de, 'Inhalte ohne Bearbeitungsformular', 'content without the edit form' ) ) )}
 {* hook for the release lookup of the get-slash page: with [SlashSettings] PackageVersions=enabled the box
    includes design:parts/slash_package_version.tpl once per package (parameter package = "se7enxweb/<name>") *}
-{def $show_versions = and( ezini_hasvariable( 'SlashSettings', 'PackageVersions', 'site.ini' ),
-                           eq( ezini( 'SlashSettings', 'PackageVersions', 'site.ini' ), 'enabled' ) )
+{* and() evaluates every argument, so the read is guarded with cond(), which does not *}
+{def $show_versions = eq( cond( ezini_hasvariable( 'SlashSettings', 'PackageVersions', 'site.ini' ),
+                                ezini( 'SlashSettings', 'PackageVersions', 'site.ini' ), 'disabled' ), 'enabled' )
      $get_item = false()
      $demo_item = false()
      $shots_item = false()
