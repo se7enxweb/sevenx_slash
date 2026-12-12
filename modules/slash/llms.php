@@ -9,7 +9,18 @@
  */
 
 /** @var array $Params */
-$Module = $Params['Module'];
+$Module = isset( $Params['Module'] ) ? $Params['Module'] : null;
+
+// Not found, through the kernel's error module when the view runs as a module view, else as a bare 404
+$notFound = function () use ( $Module )
+{
+    if ( $Module instanceof eZModule )
+        return $notFound();
+    header( 'HTTP/1.1 404 Not Found', true, 404 );
+    header( 'Content-Type: text/plain; charset=utf-8' );
+    echo "Not found\n";
+    eZExecution::cleanExit();
+};
 
 foreach ( array( 'expSlashLlmsTxt' => 'expslashllmstxt.php', 'expSlashLlmsBuilder' => 'expslashllmsbuilder.php',
                  'expSlashLlmsMarkdown' => 'expslashllmsmarkdown.php', 'expSlashReleases' => 'expslashreleases.php' ) as $class => $file )
@@ -20,13 +31,13 @@ foreach ( array( 'expSlashLlmsTxt' => 'expslashllmstxt.php', 'expSlashLlmsBuilde
 
 $variant = isset( $Params['Variant'] ) ? (string)$Params['Variant'] : '';
 if ( $variant !== '' && $variant !== expSlashLlmsTxt::VARIANT_FULL )
-    return $Module->handleError( eZError::KERNEL_NOT_FOUND, 'kernel' );
+    return $notFound();
 $variant = $variant === '' ? expSlashLlmsTxt::VARIANT_INDEX : $variant;
 
 $profile = expSlashLlmsTxt::profile();
 $file = $profile !== '' ? expSlashLlmsTxt::current( $profile, $variant ) : false;
 if ( !$file )
-    return $Module->handleError( eZError::KERNEL_NOT_FOUND, 'kernel' );
+    return $notFound();
 
 $config = expSlashLlmsTxt::config( $profile );
 $etag = '"' . substr( sha1( $file['meta']['signature'] . '/' . $file['meta']['built'] . '/' . $variant ), 0, 32 ) . '"';
