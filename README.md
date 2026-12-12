@@ -44,6 +44,34 @@ The templates `design:slash/releases.tpl` (latest release, install commands, "wh
 `design:slash/release_callout.tpl` and `design:slash/release_packages.tpl` (a table) show them. Tests without a
 database or network: `php extension/sevenx_slash/tests/releases.php`.
 
+## llms.txt and llms-full.txt
+
+The view `slash/llms` serves a siteaccess's [llms.txt](https://llmstxt.org/) as `text/plain; charset=utf-8`
+(`/slash/llms/full` serves llms-full.txt); the URL wildcards `llms.txt` and `llms-full.txt` lead there, so the
+files answer at `/llms.txt` and `/llms-full.txt` on every web server and on Velocity. Each host serves its own
+file: `expslash.ini [LlmsTxtSettings] Profile`, set per siteaccess, names a block `[LlmsTxt_<profile>]`; a
+siteaccess without one answers 404. The extension ships two profiles: `project` (the software, built from the
+project portal's pages, the content classes, the package settings and the release data) and `site` (a slash news
+site: its sections, categories, feeds and policies).
+
+The files are generated, never edited: `expSlashLlmsBuilder` assembles them from the parts listed in the profile's
+`Sections[]` and `FullSections[]` (pages and nodes converted from rich text to Markdown, Markdown files in
+`share/llms/`, the classes from the database, the settings files with their comments, the release notes) and keeps
+them in `var/<site>/cache/expslash/llms/`. Every `CheckTTL` seconds (600) one request compares the signature of the
+sources with the one the file was built from and rebuilds it when they differ; the answer carries `Cache-Control:
+public, max-age` (`MaxAge`, 3600), `ETag` and `Last-Modified`, and answers 304 to a matching `If-None-Match`.
+
+    # create the URL wildcards once
+    php extension/sevenx_slash/bin/php/llmstxt.php -s <siteaccess> --wildcards
+    # build now, show what was built, print it
+    php extension/sevenx_slash/bin/php/llmstxt.php -s <siteaccess> --force
+    php extension/sevenx_slash/bin/php/llmstxt.php -s <siteaccess> --status
+    php extension/sevenx_slash/bin/php/llmstxt.php -s <siteaccess> --print=full
+    # check every 10 minutes for up to 3 hours, rebuild on every change, stop after an hour without one
+    php extension/sevenx_slash/bin/php/llmstxt.php -s <siteaccess> --watch --interval=600 --until=10800 --quiet-for=3600
+
+Tests without a database: `php extension/sevenx_slash/tests/llms.php`.
+
 ## Install
 
 Most sites get it with the distribution [se7enxweb/slash](https://github.com/se7enxweb/slash). On its own:

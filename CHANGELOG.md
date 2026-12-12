@@ -1,5 +1,12 @@
 # Changelog of sevenx_slash
 
+## Unreleased
+
+- Added: llms.txt and llms-full.txt per siteaccess (view slash/llms, URL wildcards llms.txt and llms-full.txt):
+  generated from the published pages, the content classes, the package settings and the release data, cached and
+  rebuilt when a source changes, with the profiles `project` (the software) and `site` (a slash news site).
+- Added: bin/php/llmstxt.php builds, prints, checks and watches the files and creates the URL wildcards.
+
 ## 0.0.1.1 (2026-12-12)
 
 A correction of 0.0.1.0.
