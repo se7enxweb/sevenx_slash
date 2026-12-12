@@ -1,0 +1,15 @@
+# Changelog of sevenx_slash
+
+## 0.0.1.0 (2026-12-12)
+
+The first release of sevenx_slash, the engine extension of slash, the free social news engine behind
+[slashnews.earth](https://slashnews.earth/), for Exponential 6.0.15 on top of the diggClone engine
+(se7enxweb/sevenx_digg and se7enxweb/sevenx_diggclone).
+
+- Added: The extension: the project portal design (design `slash`), its settings, and the tests.
+- Added: Template operators `slash_digg_counts` (the vote counts of a whole story list in one query) and
+  `slash_vote_state` (the reader's own vote state, added outside the cache), so slash pages can be kept in
+  cache-blocks shared by every member with the same roles.
+- Updated: The slash template operators load their class themselves when the extension is only active for some
+  siteaccesses and the autoload array does not list it.
+- Updated: sevenx_slash conflicts with nxc_powercontent and powercontent.
