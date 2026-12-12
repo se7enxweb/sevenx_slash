@@ -15,7 +15,7 @@ $Module = isset( $Params['Module'] ) ? $Params['Module'] : null;
 $notFound = function () use ( $Module )
 {
     if ( $Module instanceof eZModule )
-        return $notFound();
+        return $Module->handleError( eZError::KERNEL_NOT_FOUND, 'kernel' );
     header( 'HTTP/1.1 404 Not Found', true, 404 );
     header( 'Content-Type: text/plain; charset=utf-8' );
     echo "Not found\n";
