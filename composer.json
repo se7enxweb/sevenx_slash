@@ -13,6 +13,10 @@
         "se7enxweb/sevenx_digg": "^1.1.9",
         "se7enxweb/sevenx_diggclone": "^1.1.33"
     },
+    "conflict": {
+        "se7enxweb/nxc_powercontent": "*",
+        "se7enxweb/powercontent": "*"
+    },
     "extra": {
         "exponential": { "status": "community" },
         "exponential-extension-name": "sevenx_slash",
