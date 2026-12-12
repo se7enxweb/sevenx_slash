@@ -596,7 +596,7 @@ class expSlashLlmsBuilder
         }
         $feeds = $this->feedMap();
         if ( $feeds )
-            $out .= '- Public RSS feeds: ' . count( $feeds ) . "\n";
+            $out .= '- Feeds of the site: ' . count( $feeds ) . "\n";
         $out .= "\nCounted on " . gmdate( 'F j, Y' ) . ".\n";
         return $out;
     }

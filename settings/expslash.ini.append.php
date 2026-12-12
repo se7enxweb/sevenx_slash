@@ -166,7 +166,6 @@ FullSections[]=doc:extension/sevenx_slash/README.md|https://github.com/se7enxweb
 FullSections[]=doc:extension/sevenx_slash/CHANGELOG.md|https://github.com/se7enxweb/sevenx_slash/blob/main/CHANGELOG.md
 FullSections[]=doc:extension/sevenx_themes_slash/README.md|https://github.com/se7enxweb/sevenx_themes_slash
 FullSections[]=doc:extension/sevenx_themes_slash/CHANGELOG.md|https://github.com/se7enxweb/sevenx_themes_slash/blob/main/CHANGELOG.md
-FullSections[]=doc:extension/sevenx_digg/README.md|https://github.com/se7enxweb/sevenx_digg
 FullSections[]=links:project_optional
 
 [LlmsTxtLinks_project_optional]
