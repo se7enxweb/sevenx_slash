@@ -17,12 +17,31 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sl-top-accent);outl
 .sl-top .sl-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.5rem;padding-top:.8rem;padding-bottom:.8rem}
 .sl-brand{color:var(--sl-top-fg);font-weight:700;font-size:1.35rem;text-decoration:none;font-family:ui-monospace,Menlo,Consolas,monospace}
 .sl-dot{color:var(--sl-top-accent)}
-.sl-nav{display:flex;flex-wrap:wrap;gap:.25rem 1rem;flex:1 1 20rem}
-.sl-nav a{color:var(--sl-top-fg);text-decoration:none}
-.sl-nav a:hover,.sl-nav a[aria-current]{text-decoration:underline;text-underline-offset:.2em}
-.sl-lang{border:1px solid var(--sl-top-fg);border-radius:var(--sl-radius);padding:0 .5rem}
+/* the logo is the home link: 44px tall, underline and accent ring on hover and focus */
+.sl-brand{display:inline-flex;align-items:center;min-height:44px;padding:0 .5rem;margin-left:-.5rem;border-radius:var(--sl-radius)}
+.sl-brand:hover{text-decoration:underline;text-decoration-color:var(--sl-top-accent);text-underline-offset:.25em;background:rgba(255,255,255,.08)}
+.sl-brand:focus-visible{outline:3px solid var(--sl-top-accent);outline-offset:2px}
+/* the header holds only the essentials; every page is in the sidebar */
+.sl-skip{position:absolute;left:-999px;top:0;background:var(--sl-card);color:var(--sl-accent);padding:.6rem 1rem;z-index:10}
+.sl-skip:focus{left:.5rem;top:.5rem}
+.sl-nav{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .4rem;flex:1 1 auto}
+/* every header link is a button: same size, border and states; Get slash is the filled one */
+.sl-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 .85rem;border:1px solid var(--sl-top-fg);border-radius:var(--sl-radius);
+  color:var(--sl-top-fg);text-decoration:none;white-space:nowrap;font-weight:600}
+.sl-nav a:hover{background:var(--sl-top-fg);color:var(--sl-top)}
+.sl-nav a[aria-current]{border-color:var(--sl-top-accent);box-shadow:inset 0 -3px 0 var(--sl-top-accent)}
+.sl-nav a.sl-nav-cta{background:var(--sl-top-accent);border-color:var(--sl-top-accent);color:var(--sl-top);font-weight:700}
+.sl-nav a.sl-nav-cta:hover{background:var(--sl-top-fg);border-color:var(--sl-top-fg)}
+.sl-nav a.sl-lang{border-style:dashed}
+@media (min-width:960px){.sl-nav-menu{display:none!important}}
+/* desktop: logo, buttons and switch on one row; tighter buttons until there is room */
+@media (min-width:960px){.sl-top .sl-wrap{flex-wrap:nowrap}.sl-nav{min-width:0}}
+@media (min-width:960px) and (max-width:1199px){.sl-top .sl-wrap{gap:.5rem 1rem}.sl-nav{gap:.3rem}.sl-nav a{padding:0 .55rem}}
+/* narrow screens: the buttons become a grid of 44px tiles under the logo */
+@media (max-width:959px){.sl-nav{order:3;flex-basis:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(7.5rem,1fr));gap:.4rem}
+  .sl-nav a{justify-content:center;padding:0 .5rem}}
 /* the light/dark switch: a round icon button, as on digg.one */
-.sl-theme-toggle{display:inline-flex;align-items:center;justify-content:center;width:2.4rem;height:2.4rem;border-radius:50%;
+.sl-theme-toggle{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:none;border-radius:50%;
   border:1px solid var(--sl-top-fg);background:transparent;color:var(--sl-top-fg);cursor:pointer;padding:0;margin-left:auto}
 .sl-theme-toggle:hover{background:var(--sl-top-fg);color:var(--sl-top)}
 .sl-theme-icon{width:1.3rem;height:1.3rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -36,7 +55,14 @@ html[data-digg-theme="dark"] .sl-theme-icon--moon{display:block}
 .sl-page h1{font-size:2.1rem;line-height:1.2;margin:0 0 .75rem;overflow-wrap:anywhere}
 .sl-lead{font-size:1.15rem;color:var(--sl-muted)}
 .sl-body h2,.sl-body h3{margin-top:2rem}
-.sl-body pre{background:var(--sl-card);border:1px solid var(--sl-line);border-radius:var(--sl-radius);padding:.9rem 1rem;overflow-x:auto}
+/* code blocks: long lines wrap inside the block (no cut-off text, no sideways page scroll) */
+.sl-main pre{background:var(--sl-card);border:1px solid var(--sl-line);border-radius:var(--sl-radius);padding:.9rem 1rem;max-width:100%;
+  overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;font-size:.9rem;line-height:1.5}
+.sl-main pre code{white-space:inherit}
+/* tables in page text scroll sideways on narrow screens instead of widening the page */
+.sl-body table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;margin:1rem 0}
+.sl-body th,.sl-body td{border:1px solid var(--sl-line);padding:.4rem .6rem;text-align:left;vertical-align:top}
+.sl-body th{background:var(--sl-card)}
 .sl-cards{list-style:none;padding:0;margin:2rem 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:1rem}
 .sl-cards li{background:var(--sl-card);border:1px solid var(--sl-line);border-radius:var(--sl-radius);padding:1rem 1.1rem;min-width:0;overflow-wrap:anywhere}
 .sl-cards li:hover{border-color:var(--sl-accent)}
@@ -44,13 +70,34 @@ html[data-digg-theme="dark"] .sl-theme-icon--moon{display:block}
 .sl-card-text{color:var(--sl-muted);font-size:.95rem}
 .sl-card-text p{margin:0}
 .sl-side{display:flex;flex-direction:column;gap:1rem;min-width:0}
+/* desktop: the sidebar stays in view and scrolls on its own when it is taller than the window */
+@media (min-width:960px){.sl-side{position:sticky;top:1rem;align-self:start;max-height:calc(100vh - 2rem);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}}
 .sl-box{background:var(--sl-card);border:1px solid var(--sl-line);border-radius:var(--sl-radius);padding:.9rem 1rem}
 .sl-box-title{display:block;font-weight:700;margin-bottom:.4rem}
 .sl-box-title a{text-decoration:none}
 .sl-box-list{list-style:none;margin:0;padding:0}
 .sl-box-list li{padding:.2rem .4rem;border-radius:6px;overflow-wrap:anywhere}
-.sl-box-list li.sl-current{background:var(--sl-current)}
-.sl-box-list li.sl-current a{font-weight:700;text-decoration:none}
+h2.sl-box-title{font-size:1rem;margin:0 0 .4rem}
+.sl-sitenav .sl-box-title{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--sl-muted);margin:.9rem 0 .2rem}
+.sl-sitenav .sl-box-title:first-child{margin-top:0}
+.sl-navlist li{padding:0}
+.sl-navlist a{display:flex;align-items:center;min-height:44px;padding:.25rem .6rem;border-radius:6px;text-decoration:none}
+.sl-navlist a:hover{background:var(--sl-current);text-decoration:underline;text-underline-offset:.2em}
+.sl-box-list li.sl-current{background:var(--sl-current);box-shadow:inset 3px 0 0 var(--sl-accent)}
+.sl-box-list li.sl-current a{font-weight:700;text-decoration:none;color:var(--sl-fg)}
+/* packages and source: name, role, then the GitHub and Packagist links as 44px targets */
+.sl-pkglist li.sl-pkg{padding:.5rem 0;border-top:1px solid var(--sl-line);border-radius:0}
+.sl-pkglist li.sl-pkg:first-child{border-top:0;padding-top:0}
+.sl-pkg-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .5rem}
+.sl-pkg-name{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;font-size:.95rem}
+.sl-pkg-version{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;color:var(--sl-muted);border:1px solid var(--sl-line);border-radius:999px;padding:0 .45rem}
+
+.sl-pkg-role{display:block;color:var(--sl-muted);font-size:.9rem}
+.sl-pkg-links{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.25rem}
+.sl-pkg-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 .75rem;border:1px solid var(--sl-line);border-radius:var(--sl-radius);text-decoration:none;font-size:.92rem}
+.sl-pkg-links a:hover{border-color:var(--sl-accent);text-decoration:underline}
+.sl-pkg-note{margin:.5rem 0 0;font-size:.92rem}
+.sl-pkg-note a{display:inline-flex;align-items:center;min-height:44px}
 .sl-soon{color:var(--sl-muted);font-size:.92rem}
 .sl-foot{border-top:1px solid var(--sl-line);color:var(--sl-muted);font-size:.92rem;padding:1.5rem 0 2.5rem}
 .sl-foot p{margin:.25rem 0}

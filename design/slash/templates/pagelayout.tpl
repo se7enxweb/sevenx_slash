@@ -7,7 +7,44 @@
 {def $menu = fetch( 'content', 'list', hash( 'parent_node_id', cond( $in_de, $de_id, $root_node_id ),
                                              'sort_by', array( 'priority', true() ),
                                              'class_filter_type', 'include', 'class_filter_array', array( 'article' ) ) )
-     $de_node = cond( $de_id|gt( 0 ), fetch( 'content', 'node', hash( 'node_id', $de_id ) ), false() )}
+     $de_node = cond( $de_id|gt( 0 ), fetch( 'content', 'node', hash( 'node_id', $de_id ) ), false() )
+     $home_url = cond( and( $in_de, $de_node ), $de_node.url_alias, '/' )
+     $home_id = cond( and( $in_de, $de_node ), $de_id, $root_node_id )}
+{* the sidebar groups a page by the last part of its URL (English and German); a page not listed here goes
+   to "Project", so a new page always shows up *}
+{def $page_groups = hash( 'features', 'overview', 'funktionen', 'overview', 'screenshots', 'overview', 'demo', 'overview',
+                          'network', 'overview', 'netzwerk', 'overview',
+                          'get-slash', 'using', 'slash-holen', 'using', 'install-and-build', 'using',
+                          'installieren-und-bauen', 'using',
+                          'architecture', 'hood', 'architektur', 'hood', 'algorithms', 'hood', 'algorithmen', 'hood' )
+     $groups = array( hash( 'key', 'overview', 'title', cond( $in_de, 'Überblick', 'Overview' ) ),
+                      hash( 'key', 'using', 'title', cond( $in_de, 'slash nutzen', 'Using slash' ) ),
+                      hash( 'key', 'hood', 'title', cond( $in_de, 'Unter der Haube', 'Under the hood' ) ),
+                      hash( 'key', 'project', 'title', cond( $in_de, 'Projekt', 'Project' ) ) )}
+{* every package of the slash distribution: the project se7enxweb/slash and the packages its composer.json
+   (v0.0.1.0) requires for slash itself; each one checked on GitHub and Packagist (2026-12-12) *}
+{def $packages = array( hash( 'name', 'slash', 'role', cond( $in_de, 'die Distribution (Projekt)', 'the distribution (project)' ) ),
+                        hash( 'name', 'sevenx_slash', 'role', cond( $in_de, 'Engine-Erweiterung', 'engine extension' ) ),
+                        hash( 'name', 'sevenx_themes_slash', 'role', cond( $in_de, 'slashnews-Design', 'slashnews theme' ) ),
+                        hash( 'name', 'sevenx_diggclone', 'role', cond( $in_de, 'diggClone-Engine', 'diggClone engine' ) ),
+                        hash( 'name', 'sevenx_digg', 'role', cond( $in_de, 'Abstimmungs-Datentyp', 'voting datatype' ) ),
+                        hash( 'name', 'powercontent', 'role', cond( $in_de, 'Inhalte ohne Bearbeitungsformular', 'content without the edit form' ) ) )}
+{* hook for the release lookup of the get-slash page: with [SlashSettings] PackageVersions=enabled the box
+   includes design:parts/slash_package_version.tpl once per package (parameter package = "se7enxweb/<name>") *}
+{def $show_versions = and( ezini_hasvariable( 'SlashSettings', 'PackageVersions', 'site.ini' ),
+                           eq( ezini( 'SlashSettings', 'PackageVersions', 'site.ini' ), 'enabled' ) )
+     $get_item = false()
+     $demo_item = false()
+     $shots_item = false()
+     $arch_item = false()
+     $parts = array()
+     $slug = ''
+     $group = ''
+     $pkg_full = ''}
+{foreach $menu as $item}{set $parts = $item.url_alias|explode( '/' )|reverse()
+                              $slug = $parts.0}
+{if or( eq( $slug, 'get-slash' ), eq( $slug, 'slash-holen' ) )}{set $get_item = $item}{elseif eq( $slug, 'demo' )}{set $demo_item = $item}{elseif eq( $slug, 'screenshots' )}{set $shots_item = $item}{elseif or( eq( $slug, 'architecture' ), eq( $slug, 'architektur' ) )}{set $arch_item = $item}{/if}
+{/foreach}
 <!DOCTYPE html>
 <html lang="{if $in_de}de{else}en{/if}">
 <head>
@@ -19,16 +56,17 @@
 <link rel="stylesheet" href={'stylesheets/slash.css'|ezdesign}>
 </head>
 <body>
+<a class="sl-skip" href="#sl-content">{if $in_de}Zum Inhalt{else}Skip to content{/if}</a>
 <header class="sl-top">
   <div class="sl-wrap">
-    <a class="sl-brand" href={cond( and( $in_de, $de_node ), $de_node.url_alias, '/' )|ezurl}><span class="sl-dot">./</span>slash</a>
-    <nav class="sl-nav" aria-label="{if $in_de}Projekt{else}Project{/if}">
-      {if and( $in_de, $de_node )}
-      <a href={$de_node.url_alias|ezurl}{if eq( $current, $de_id )} aria-current="page"{/if}>Start</a>
-      {else}
-      <a href={'/'|ezurl}{if eq( $current, $root_node_id )} aria-current="page"{/if}>Home</a>
-      {/if}
-      {foreach $menu as $item}<a href={$item.url_alias|ezurl}{if eq( $current, $item.node_id )} aria-current="page"{/if}>{$item.name|wash}</a>{/foreach}
+    <a class="sl-brand" href={$home_url|ezurl} title="{if $in_de}Startseite{else}Home{/if}"{if eq( $current, $home_id )} aria-current="page"{/if}><span class="sl-dot">./</span>slash<span class="sl-sr"> {if $in_de}Startseite{else}home{/if}</span></a>
+    <nav class="sl-nav" aria-label="{if $in_de}Schnellzugriff{else}Quick links{/if}">
+      {if $get_item}<a class="sl-nav-cta" href={$get_item.url_alias|ezurl}{if eq( $current, $get_item.node_id )} aria-current="page"{/if}>{$get_item.name|wash}</a>{/if}
+      {if $demo_item}<a href={$demo_item.url_alias|ezurl}{if eq( $current, $demo_item.node_id )} aria-current="page"{/if}>{$demo_item.name|wash}</a>{/if}
+      {if $shots_item}<a href={$shots_item.url_alias|ezurl}{if eq( $current, $shots_item.node_id )} aria-current="page"{/if}>{$shots_item.name|wash}</a>{/if}
+      {if $arch_item}<a href={$arch_item.url_alias|ezurl}{if eq( $current, $arch_item.node_id )} aria-current="page"{/if}>{$arch_item.name|wash}</a>{/if}
+      <a href="https://github.com/se7enxweb/slash">GitHub</a>
+      <a class="sl-nav-menu" href="#sl-sitenav">{if $in_de}Alle Seiten{else}All pages{/if}</a>
       {if $in_de}<a class="sl-lang" href={'/'|ezurl} lang="en" hreflang="en">English</a>{elseif $de_node}<a class="sl-lang" href={$de_node.url_alias|ezurl} lang="de" hreflang="de">Deutsch</a>{/if}
     </nav>
     <button type="button" id="digg-theme-toggle" class="sl-theme-toggle" aria-pressed="false"
@@ -43,35 +81,44 @@
   </div>
 </header>
 <div class="sl-wrap sl-layout">
-<main class="sl-main">
+<main class="sl-main" id="sl-content">
 {$module_result.content}
 </main>
 <aside class="sl-side" aria-label="{if $in_de}Seitenleiste{else}Sidebar{/if}">
-  <nav class="sl-box" aria-label="slash">
-    <span class="sl-box-title">slash</span>
-    <ul class="sl-box-list">
-      {if and( $in_de, $de_node )}<li{if eq( $current, $de_id )} class="sl-current"{/if}><a href={$de_node.url_alias|ezurl}{if eq( $current, $de_id )} aria-current="page"{/if}>Start</a></li>
-      {else}<li{if eq( $current, $root_node_id )} class="sl-current"{/if}><a href={'/'|ezurl}{if eq( $current, $root_node_id )} aria-current="page"{/if}>Home</a></li>{/if}
-      {foreach $menu as $item}<li{if eq( $current, $item.node_id )} class="sl-current"{/if}><a href={$item.url_alias|ezurl}{if eq( $current, $item.node_id )} aria-current="page"{/if}>{$item.name|wash}</a></li>{/foreach}
+  <nav class="sl-box sl-sitenav" id="sl-sitenav" aria-label="{if $in_de}Alle Seiten{else}All pages{/if}">
+    {foreach $groups as $g}
+    <span class="sl-box-title">{$g.title|wash}</span>
+    <ul class="sl-box-list sl-navlist">
+      {if eq( $g.key, 'overview' )}<li{if eq( $current, $home_id )} class="sl-current"{/if}><a href={$home_url|ezurl}{if eq( $current, $home_id )} aria-current="page"{/if}>{if $in_de}Start{else}Home{/if}</a></li>{/if}
+      {foreach $menu as $item}{set $parts = $item.url_alias|explode( '/' )|reverse()
+                                    $slug = $parts.0
+                                    $group = cond( is_set( $page_groups[$slug] ), $page_groups[$slug], 'project' )}
+      {if eq( $group, $g.key )}<li{if eq( $current, $item.node_id )} class="sl-current"{/if}><a href={$item.url_alias|ezurl}{if eq( $current, $item.node_id )} aria-current="page"{/if}>{$item.name|wash}</a></li>{/if}
+      {/foreach}
     </ul>
+    {/foreach}
   </nav>
-  <div class="sl-box">
-    <span class="sl-box-title">{if $in_de}Projekt-Links{else}Project links{/if}</span>
-    <ul class="sl-box-list">
-      <li><a href="https://demo.slashnews.earth/">Demo: demo.slashnews.earth</a></li>
-      <li><a href="https://slashnews.earth/">slashnews.earth</a></li>
-      <li><a href="https://clone.digg.one/">diggClone: clone.digg.one</a></li>
-      <li><a href="https://github.com/se7enxweb/sevenx_digg">GitHub: sevenx_digg</a></li>
-      <li><a href="https://github.com/se7enxweb/sevenx_diggclone">GitHub: sevenx_diggclone</a></li>
-      <li class="sl-soon">{if $in_de}GitHub: slash, sevenx_slash, sevenx_themes_slash (in Vorbereitung){else}GitHub: slash, sevenx_slash, sevenx_themes_slash (coming soon){/if}</li>
+  <section class="sl-box sl-packages" aria-labelledby="sl-packages-title">
+    <h2 class="sl-box-title" id="sl-packages-title">{if $in_de}Pakete und Quellcode{else}Packages and source{/if}</h2>
+    <ul class="sl-box-list sl-pkglist">
+      {foreach $packages as $p}
+      <li class="sl-pkg" data-package="se7enxweb/{$p.name|wash}">
+        <span class="sl-pkg-head"><code class="sl-pkg-name">{$p.name|wash}</code>{if $show_versions}{set $pkg_full = concat( 'se7enxweb/', $p.name )}{include uri='design:parts/slash_package_version.tpl' package=$pkg_full}{/if}</span>
+        <span class="sl-pkg-role">{$p.role|wash}</span>
+        <span class="sl-pkg-links"><a href="https://github.com/se7enxweb/{$p.name|wash}" aria-label="{$p.name|wash} {if $in_de}auf{else}on{/if} GitHub">GitHub</a><a href="https://packagist.org/packages/se7enxweb/{$p.name|wash}" aria-label="{$p.name|wash} {if $in_de}auf{else}on{/if} Packagist">Packagist</a></span>
+      </li>
+      {/foreach}
     </ul>
-  </div>
+    <p class="sl-pkg-note"><a href="https://github.com/se7enxweb/slash/blob/main/composer.json">{if $in_de}Alle Abhängigkeiten: composer.json{else}All dependencies: composer.json{/if}</a></p>
+  </section>
   <div class="sl-box">
-    <span class="sl-box-title">{if $in_de}Social Networks{else}Social networks{/if}</span>
-    <ul class="sl-box-list">
+    <span class="sl-box-title">{if $in_de}Seiten mit slash{else}Sites running slash{/if}</span>
+    <ul class="sl-box-list sl-navlist">
+      <li><a href="https://demo.slashnews.earth/">Demo: demo.slashnews.earth</a></li>
       <li><a href="https://slashnews.earth/">slashnews.earth</a></li>
       <li><a href="https://digg.one/">digg.one</a></li>
       <li><a href="https://hackernewsdelta.com/">hackernewsdelta.com</a></li>
+      <li><a href="https://clone.digg.one/">diggClone: clone.digg.one</a></li>
     </ul>
   </div>
 </aside>
@@ -85,4 +132,4 @@
 </footer>
 </body>
 </html>
-{undef $root_node_id $de_id $current $cur_node $in_de $menu $de_node}
+{undef $root_node_id $de_id $current $cur_node $in_de $menu $de_node $home_url $home_id $page_groups $groups $packages $show_versions $get_item $demo_item $shots_item $arch_item $parts $slug $group $pkg_full}
