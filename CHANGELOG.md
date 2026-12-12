@@ -6,6 +6,14 @@
   generated from the published pages, the content classes, the package settings and the release data, cached and
   rebuilt when a source changes, with the profiles `project` (the software) and `site` (a slash news site).
 - Added: bin/php/llmstxt.php builds, prints, checks and watches the files and creates the URL wildcards.
+- Added: Hover preloading for anonymous visitors with the browser's Speculation Rules API. The pagelayout of the
+  slash design includes `design:page_head_speculation_rules.tpl`, which writes a `<script type="speculationrules">`
+  block from `site.ini [SpeculationSettings]` (Enabled, Mode prefetch or prerender, Eagerness, ExcludeSiteAccesses[],
+  ExcludePaths[], ExcludeSelectors[]): the browser loads a site link while the pointer rests on it, so the click shows a
+  page that is already there. Same-origin links only; never sign-in, sign-out, user, edit, action, vote, digg, collect,
+  download, layout or admin links, links with a query string, in a form, with an onclick, rel=nofollow or
+  data-no-prefetch; never for signed-in members. Off until a siteaccess sets `Enabled=true`. The template writes the
+  same rule set as the kernel's `{speculation_rules()}` (Exponential 6.0.15), so it also works on an older kernel.
 
 ## 0.0.1.1 (2026-12-12)
 

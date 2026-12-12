@@ -55,6 +55,8 @@
 <meta name="description" content="{ezini( 'SiteSettings', 'SiteDescription' )|wash}">
 <script src={'javascript/digg_theme_head.js'|ezdesign}></script>
 <link rel="stylesheet" href={'stylesheets/slash.css'|ezdesign}>
+{* hover preloading for anonymous visitors (site.ini [SpeculationSettings]) *}
+{include uri='design:page_head_speculation_rules.tpl'}
 </head>
 <body>
 <a class="sl-skip" href="#sl-content">{if $in_de}Zum Inhalt{else}Skip to content{/if}</a>
