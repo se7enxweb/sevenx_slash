@@ -10,4 +10,4 @@
 $eZTemplateOperatorArray = array();
 $eZTemplateOperatorArray[] = array( 'script' => 'extension/sevenx_slash/autoloads/slashtemplateoperators.php',
                                     'class' => 'SlashTemplateOperators',
-                                    'operator_names' => array( 'slash_digg_counts', 'slash_vote_state' ) );
+                                    'operator_names' => array( 'slash_digg_counts', 'slash_vote_state', 'slash_i18n' ) );

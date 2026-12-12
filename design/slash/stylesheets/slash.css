@@ -65,6 +65,11 @@ html[data-digg-theme="dark"] .sl-theme-icon--moon{display:block}
 .sl-body table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;margin:1rem 0}
 .sl-body th,.sl-body td{border:1px solid var(--sl-line);padding:.4rem .6rem;text-align:left;vertical-align:top}
 .sl-body th{background:var(--sl-card)}
+/* full view of an image: the screenshot scaled to the column, its caption, the way back */
+.sl-figure{margin:1rem 0}
+.sl-figure img{display:block;max-width:100%;height:auto;border:1px solid var(--sl-line);border-radius:var(--sl-radius)}
+.sl-figure figcaption{color:var(--sl-muted);margin-top:.6rem}
+.sl-back a{display:inline-flex;align-items:center;min-height:44px}
 .sl-cards{list-style:none;padding:0;margin:2rem 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:1rem}
 .sl-cards li{background:var(--sl-card);border:1px solid var(--sl-line);border-radius:var(--sl-radius);padding:1rem 1.1rem;min-width:0;overflow-wrap:anywhere}
 .sl-cards li:hover{border-color:var(--sl-accent)}
