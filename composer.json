@@ -14,8 +14,7 @@
         "se7enxweb/sevenx_diggclone": "^1.1.33"
     },
     "conflict": {
-        "se7enxweb/nxc_powercontent": "*",
-        "se7enxweb/powercontent": "*"
+        "se7enxweb/nxc_powercontent": "*"
     },
     "extra": {
         "exponential": { "status": "community" },
