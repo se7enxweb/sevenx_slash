@@ -67,8 +67,7 @@
       {if $shots_item}<a href={$shots_item.url_alias|ezurl}{if eq( $current, $shots_item.node_id )} aria-current="page"{/if}>{$shots_item.name|wash}</a>{/if}
       {if $arch_item}<a href={$arch_item.url_alias|ezurl}{if eq( $current, $arch_item.node_id )} aria-current="page"{/if}>{$arch_item.name|wash}</a>{/if}
       <a href="https://github.com/se7enxweb/slash">GitHub</a>
-      <a class="sl-nav-menu" href="#sl-sitenav">{if $in_de}Alle Seiten{else}All pages{/if}</a>
-      {if $in_de}<a class="sl-lang" href={'/'|ezurl} lang="en" hreflang="en">English</a>{elseif $de_node}<a class="sl-lang" href={$de_node.url_alias|ezurl} lang="de" hreflang="de">Deutsch</a>{/if}
+      <a class="sl-nav-menu" href="#sl-side">{if $in_de}Alle Seiten{else}All pages{/if}</a>
     </nav>
     <button type="button" id="digg-theme-toggle" class="sl-theme-toggle" aria-pressed="false"
             aria-label="{if $in_de}Dunkler Modus{else}Dark mode{/if}"
@@ -85,7 +84,14 @@
 <main class="sl-main" id="sl-content">
 {$module_result.content}
 </main>
-<aside class="sl-side" aria-label="{if $in_de}Seitenleiste{else}Sidebar{/if}">
+<aside class="sl-side" id="sl-side" aria-label="{if $in_de}Seitenleiste{else}Sidebar{/if}">
+  {if $de_node}<nav class="sl-box sl-langbox" aria-labelledby="sl-lang-title">
+    <span class="sl-box-title" id="sl-lang-title"><span lang="de">Sprache</span> / <span lang="en">Language</span></span>
+    <ul class="sl-langlist">
+      <li><a href={'/'|ezurl} lang="en" hreflang="en"{if $in_de|not} aria-current="true"{/if}>English</a></li>
+      <li><a href={$de_node.url_alias|ezurl} lang="de" hreflang="de"{if $in_de} aria-current="true"{/if}>Deutsch</a></li>
+    </ul>
+  </nav>{/if}
   <nav class="sl-box sl-sitenav" id="sl-sitenav" aria-label="{if $in_de}Alle Seiten{else}All pages{/if}">
     {foreach $groups as $g}
     <span class="sl-box-title">{$g.title|wash}</span>
