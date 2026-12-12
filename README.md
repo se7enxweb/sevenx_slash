@@ -59,7 +59,7 @@ The files are generated, never edited: `expSlashLlmsBuilder` assembles them from
 `share/llms/`, the classes from the database, the settings files with their comments, the release notes) and keeps
 them in `var/<site>/cache/expslash/llms/`. Every `CheckTTL` seconds (600) one request compares the signature of the
 sources with the one the file was built from and rebuilds it when they differ; the answer carries `Cache-Control:
-public, max-age` (`MaxAge`, 3600), `ETag` and `Last-Modified`, and answers 304 to a matching `If-None-Match`.
+public, max-age` (`MaxAge`, 600), `ETag` and `Last-Modified`, and answers 304 to a matching `If-None-Match`.
 
     # create the URL wildcards once
     php extension/sevenx_slash/bin/php/llmstxt.php -s <siteaccess> --wildcards

@@ -35,8 +35,9 @@ GitHubTokenFile=
 #Profile=project
 # Seconds a built file is served before one request checks its sources again and rebuilds it when they changed
 CheckTTL=600
-# Seconds browsers and shared caches may keep the answer (Cache-Control: public, max-age)
-MaxAge=3600
+# Seconds browsers and shared caches may keep the answer (Cache-Control: public, max-age). As long as CheckTTL, so
+# a rebuilt file reaches readers within that time also through a response cache (Velocity's) that keeps it whole.
+MaxAge=600
 
 # The llms.txt of the project portal (design slash): the software, from the portal's pages and the packages.
 [LlmsTxt_project]

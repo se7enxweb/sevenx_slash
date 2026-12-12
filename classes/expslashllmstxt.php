@@ -48,7 +48,7 @@ class expSlashLlmsTxt
         $config = $ini->hasGroup( 'LlmsTxt_' . $profile ) ? $ini->group( 'LlmsTxt_' . $profile ) : array();
         $general = $ini->hasGroup( 'LlmsTxtSettings' ) ? $ini->group( 'LlmsTxtSettings' ) : array();
         $config['_check_ttl'] = isset( $general['CheckTTL'] ) ? max( 0, (int)$general['CheckTTL'] ) : 600;
-        $config['_max_age'] = isset( $general['MaxAge'] ) ? max( 0, (int)$general['MaxAge'] ) : 3600;
+        $config['_max_age'] = isset( $general['MaxAge'] ) ? max( 0, (int)$general['MaxAge'] ) : 600;
         $config['_profile'] = $profile;
         return $config;
     }
