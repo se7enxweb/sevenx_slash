@@ -12,6 +12,9 @@
  * slash_vote_state:  $module_result.content|slash_vote_state() keeps the vote form that fits the current reader
  *                    (see SlashVoteState). Used by the pagelayout, outside every cache-block.
  */
+if ( !class_exists( 'SlashVoteState' ) )
+    require_once __DIR__ . '/../classes/slashvotestate.php';
+
 class SlashTemplateOperators
 {
     public function operatorList()
