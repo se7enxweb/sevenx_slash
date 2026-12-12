@@ -12,7 +12,7 @@ class sevenx_slashInfo
     {
         return array(
             'Name' => "<a href='https://github.com/se7enxweb/sevenx_slash'>slash</a>",
-            'Version' => "0.0.1.0",
+            'Version' => "0.0.1.1",
             'Official status' => "Community Project",
             'Copyright' => "Copyright (C) 2024 - 2026 <a href='https://se7enx.com'>7x</a>",
             'Author' => "7x",

@@ -1,5 +1,14 @@
 # Changelog of sevenx_slash
 
+## 0.0.1.1 (2026-12-12)
+
+A correction of 0.0.1.0.
+
+- Fixed: sevenx_slash conflicts only with nxc_powercontent, the deprecated fork whose copy of the content module
+  from an older Exponential release replaces the kernel's own content module. 0.0.1.0 also declared a conflict with
+  se7enxweb/powercontent. That was wrong: powercontent is a supported extension and the slash distribution requires
+  it, so 0.0.1.0 cannot be installed next to it. Use 0.0.1.1 instead of 0.0.1.0.
+
 ## 0.0.1.0 (2026-12-12)
 
 The first release of sevenx_slash, the engine extension of slash, the free social news engine behind
