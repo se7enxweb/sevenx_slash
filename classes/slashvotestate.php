@@ -23,7 +23,10 @@
  * - the pagelayout passes the module result through apply() (operator slash_vote_state), which keeps the form that
  *   fits the current reader: one query for the stories on the page, nothing cached per member.
  *
- * Anonymous readers always get the vote-up form, as before (their votes are told apart by session).
+ * An anonymous reader with a session (the vote started one: sevenx_digg tells anonymous voters apart by session id)
+ * gets the forms of their own votes too, so after a reload they see that they already voted and the arrow undiggs.
+ * A reader without a session gets the vote-up forms; no session is ever started here. A page with a session is
+ * answered private, no-store by the kernel, so this per-session state never reaches a shared cache.
  */
 class SlashVoteState
 {
@@ -95,6 +98,51 @@ class SlashVoteState
     }
 
     /**
+     * The objects among $objectIDs whose vote by this anonymous session is a digg (digginfocollection.user_identifier
+     * is the session id for anonymous voters, DiggInfoCollection::generateUserIdentifier()).
+     *
+     * @param string $sessionID
+     * @param int[] $objectIDs
+     * @return int[] object ids
+     */
+    public static function sessionDuggIDs( $sessionID, array $objectIDs )
+    {
+        $ids = self::objectIDs( $objectIDs );
+        if ( !$ids || self::reader( false, 0, $sessionID ) === null )
+            return array();
+        $db = eZDB::instance();
+        $rows = $db->arrayQuery(
+            "SELECT DISTINCT c.contentobject_id AS object_id
+               FROM digginfocollection c, digginfocollection_attribute a
+              WHERE a.informationcollection_id = c.id
+                AND c.user_identifier = '" . $db->escapeString( $sessionID ) . "'
+                AND c.contentobject_id IN ( " . implode( ',', $ids ) . " )
+                AND a.data_int = " . self::OPTION_DIGG );
+        $dugg = array();
+        foreach ( (array)$rows as $row )
+            $dugg[] = (int)$row['object_id'];
+        return $dugg;
+    }
+
+    /**
+     * Whose votes the page shows: array( 'user', <member object id> ), array( 'session', <session id> ) for an
+     * anonymous reader with a session, or null (no own votes: the vote-up forms). Pure.
+     *
+     * @param bool $isRegistered
+     * @param int $userObjectID
+     * @param string $sessionID session_id(), '' when no session was started
+     * @return array|null
+     */
+    public static function reader( $isRegistered, $userObjectID, $sessionID )
+    {
+        if ( $isRegistered && (int)$userObjectID > 0 )
+            return array( 'user', (int)$userObjectID );
+        if ( !$isRegistered && is_string( $sessionID ) && preg_match( '/^[A-Za-z0-9,-]{16,128}$/', $sessionID ) )
+            return array( 'session', $sessionID );
+        return null;
+    }
+
+    /**
      * The object ids of the vote widgets in a piece of markup.
      *
      * @param string $html
@@ -131,7 +179,7 @@ class SlashVoteState
     }
 
     /**
-     * apply() for the current reader: a signed-in member's own votes, anonymous readers none.
+     * apply() for the current reader: a signed-in member's own votes, an anonymous reader's by their session.
      *
      * @param string $html
      * @return string
@@ -141,10 +189,14 @@ class SlashVoteState
         $ids = self::markedObjectIDs( $html );
         if ( !$ids )
             return $html;
-        $dugg = array();
         $user = eZUser::currentUser();
-        if ( $user && $user->isRegistered() )
-            $dugg = self::userDuggIDs( $user->attribute( 'contentobject_id' ), $ids );
+        $registered = $user && $user->isRegistered();
+        $reader = self::reader( $registered, $registered ? $user->attribute( 'contentobject_id' ) : 0, (string)session_id() );
+        $dugg = array();
+        if ( $reader && $reader[0] === 'user' )
+            $dugg = self::userDuggIDs( $reader[1], $ids );
+        else if ( $reader && $reader[0] === 'session' )
+            $dugg = self::sessionDuggIDs( $reader[1], $ids );
         return self::apply( $html, $dugg );
     }
 

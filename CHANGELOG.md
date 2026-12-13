@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Updated: An anonymous voter sees their own votes after a reload: the vote-state operator (slash_vote_state) reads
+  the votes of the reader's session (sevenx_digg tells anonymous voters apart by session id), so a dugg story shows
+  the undigg arrow instead of the vote-up arrow, whose second click looked like a rejected vote. No session is started
+  for it, and a page with a session is private to its reader.
 - Added: llms.txt and llms-full.txt per siteaccess (view slash/llms, URL wildcards llms.txt and llms-full.txt):
   generated from the published pages, the content classes, the package settings and the release data, cached and
   rebuilt when a source changes, with the profiles `project` (the software) and `site` (a slash news site).

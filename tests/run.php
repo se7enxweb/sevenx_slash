@@ -48,5 +48,17 @@ slash_test( 'a non-string passes through', SlashVoteState::apply( null, array() 
 
 slash_test( 'objectIDs: ids, pairs and junk', SlashVoteState::objectIDs( array( 5, '7', 0, -3, 'x', array( 4, 9 ), 5 ) ) === array( 5, 7 ) );
 
+// whose votes a page shows (2026-12-13: an anonymous voter saw the vote-up arrow again after a reload)
+slash_test( 'reader: a member by their object id', SlashVoteState::reader( true, 14, 'abcdef0123456789abcd' ) === array( 'user', 14 ) );
+slash_test( 'reader: an anonymous reader with a session by the session id',
+            SlashVoteState::reader( false, 10, 'b020294ca7e7323505b670ed80fbcaec' ) === array( 'session', 'b020294ca7e7323505b670ed80fbcaec' ) );
+slash_test( 'reader: an anonymous reader without a session has no own votes', SlashVoteState::reader( false, 10, '' ) === null );
+slash_test( 'reader: a session id that is not one is ignored', SlashVoteState::reader( false, 10, "x' OR 1=1 --" ) === null
+            && SlashVoteState::reader( false, 10, 'short' ) === null );
+slash_test( 'sessionDuggIDs: no session, no query', SlashVoteState::sessionDuggIDs( '', array( 11 ) ) === array() );
+slash_test( 'an anonymous voter who dugg 22 gets its undigg form', SlashVoteState::apply( $page, array( 22 ) ) === str_replace(
+    array( '<!--sdg:11:up-->', '<!--sdg:22:up--><a class="article-up">up</a><!--/sdg-->', '<!--sdg:22:dn-->', '<!--sdg:11:dn--><a class="article-down">down</a><!--/sdg-->', '<!--/sdg-->' ),
+    array( '', '', '', '', '' ), $page ) );
+
 echo "$count tests, $failed failed\n";
 exit( $failed ? 1 : 0 );
